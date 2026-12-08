@@ -9,6 +9,7 @@ const requiredRoutes = [
   "cases/autosalon.html",
   "cases/internet-shop.html",
   "cases/detailing.html",
+  "cases/marketplaces.html",
   "pricing.html",
   "materials.html",
 ];
@@ -35,12 +36,21 @@ for (const route of requiredRoutes) {
     failures.push(`${route}: missing main landmark`);
   }
 
-  if (!html.includes('aria-label="Основная навигация"')) {
-    failures.push(`${route}: missing desktop navigation label`);
-  }
-
-  if (!html.includes('aria-label="Мобильная навигация"')) {
-    failures.push(`${route}: missing mobile navigation label`);
+  if (route === "index.html") {
+    const source = readRequired(join(root, "content", "home.json"));
+    const label = source ? JSON.parse(source).site.navigationLabel : "";
+    if (!label || !html.includes(`aria-label="${label}"`)) {
+      failures.push(`${route}: missing labeled responsive navigation`);
+    }
+    if (!html.includes('href="#main-content"') || !html.includes('id="main-content"')) {
+      failures.push(`${route}: missing working skip link`);
+    }
+  } else if (route === "cases.html" || route.startsWith("cases/")) {
+    if (!/<a\b[^>]*href="(?:\/|\/cases)"/.test(html)) failures.push(`${route}: missing back link`);
+  } else {
+    for (const label of ["Основная навигация", "Мобильная навигация"]) {
+      if (!html.includes(`aria-label="${label}"`)) failures.push(`${route}: missing ${label}`);
+    }
   }
 }
 
@@ -59,6 +69,7 @@ const css = collectCssFiles(join(outDir, "_next")).map((path) => readFileSync(pa
 const sourceCss = readRequired(join(root, "app", "globals.css"));
 const cssChecks = [
   ["visible focus", "focus-visible"],
+  ["portfolio mobile layout", "max-width:680px"],
   ["mobile nav styles", ".mobile-nav"],
   ["overflow guard", "overflow-x:hidden"],
 ];

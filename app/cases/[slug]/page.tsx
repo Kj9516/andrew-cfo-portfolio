@@ -1,323 +1,142 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BackLink, CaseArtifact, ContactCta, Footer, Header } from "../../components";
-import { cases } from "../../data";
+import { getCaseBySlug, getCases } from "../data";
+import { CaseFooter, CaseHeader } from "../chrome";
+import styles from "../cases.module.css";
+import detail from "./case.module.css";
+import ui from "../../../content/case-ui.json";
+import home from "../../../content/home.json";
 
-type CasePageProps = {
-  params: Promise<{
-    slug: string;
-  }>;
-};
-
-const orderedCases = [...cases].sort((a, b) => a.order - b.order);
+type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return cases.map((caseItem) => ({ slug: caseItem.slug }));
+  return getCases().map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: CasePageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const caseItem = cases.find((item) => item.slug === slug);
-
-  if (!caseItem) {
-    return {};
-  }
-
+  const item = getCaseBySlug(slug);
+  if (!item) return {};
   return {
-    title: caseItem.seo.title,
-    description: caseItem.seo.description,
-    alternates: { canonical: `/cases/${caseItem.slug}` },
-    openGraph: {
-      title: caseItem.seo.title,
-      description: caseItem.seo.description,
-      url: `/cases/${caseItem.slug}`,
-      type: "article",
-    },
+    title: item.seo.title,
+    description: item.seo.description,
+    alternates: { canonical: `/cases/${item.slug}` },
+    openGraph: { title: item.seo.title, description: item.seo.description, url: `/cases/${item.slug}`, type: "article" },
   };
 }
 
-export default async function CasePage({ params }: CasePageProps) {
+export default async function CasePage({ params }: PageProps) {
   const { slug } = await params;
-  const caseItem = orderedCases.find((item) => item.slug === slug);
-
-  if (!caseItem) {
-    notFound();
-  }
-
-  const otherCases = orderedCases.filter((item) => item.slug !== caseItem.slug);
+  const item = getCaseBySlug(slug);
+  if (!item) notFound();
+  const maxBar = Math.max(...(item.chart?.items ?? item.comparisonChart?.items ?? []).map(({ value }) => value), 1);
+  const contactUrl = `https://t.me/${encodeURIComponent(home.contact.telegramUsername.replace(/^@/, ""))}`;
 
   return (
-    <main>
-      <Header />
-      <article className="case-detail shell">
-        <BackLink href="/cases">Все кейсы</BackLink>
-        <header className="case-detail-hero">
-          <div>
-            <p className="kicker">{caseItem.niche} / {caseItem.scale}</p>
-            <h1>{caseItem.pageTitle}</h1>
-            <p>{caseItem.lead}</p>
-            <div className="case-hero-actions">
-              <a className="button button-primary" href="https://t.me/andrey_findir" target="_blank" rel="noreferrer" aria-label={`${caseItem.ctaText} в Telegram`}>
-                {caseItem.ctaText} <span aria-hidden="true">↗</span>
-              </a>
-              <Link className="button button-ghost-light" href="/pricing">Форматы работы</Link>
-            </div>
+    <main className={styles.page}>
+      <CaseHeader />
+      <article className={detail.casePage}>
+        <div className={detail.caseTopline}>
+          <Link className={detail.back} href="/cases">{ui.detail.allCases}</Link>
+          <span>{item.eyebrow}</span>
+        </div>
+        <header className={detail.hero}>
+          <div className={detail.heroText}>
+            <p className={detail.kicker}>{ui.detail.caseCounter.replace("{current}", String(item.order).padStart(2, "0")).replace("{total}", String(getCases().length).padStart(2, "0"))}</p>
+            <h1>{item.title}<small>{item.titleNote}</small></h1>
+            <p className={detail.lead}>{item.lead}</p>
+            {item.quote ? <blockquote>«{item.quote}»<small>{ui.detail.quoteCaption}</small></blockquote> : null}
+            <Link className={detail.heroCta} href={contactUrl} target="_blank" rel="noreferrer">{ui.detail.meetingOffer} <span aria-hidden="true">↗</span></Link>
           </div>
-          <CaseArtifact caseItem={caseItem} />
+          <div className={detail.heroMetric} aria-hidden="true">
+            <span>{item.listing.name}</span>
+            <strong>{item.listing.turnover}</strong>
+            <small>{ui.detail.turnoverLabel}</small>
+            <div className={detail.metricRule} />
+            <span>{ui.detail.resultLabel}</span>
+            <b>{item.listing.result}</b>
+          </div>
         </header>
 
-        <section className="case-summary-panel" aria-label="Кратко о проекте">
-          {caseItem.summaryFacts.map((fact) => (
-            <div key={fact.label}>
-              <span>{fact.label}</span>
-              <strong>{fact.value}</strong>
-            </div>
-          ))}
+        <section className={detail.facts} aria-label={ui.detail.factsLabel}>
+          {item.facts.map((fact) => <div key={fact.label}><span>{fact.label}</span><p>{fact.value}</p></div>)}
         </section>
 
-        <section className="case-story-block case-story-lead" aria-labelledby="case-context">
-          <div>
-            <span>Контекст</span>
-            <h2 id="case-context">Почему задача была важна</h2>
-          </div>
-          <div>
-            <p>{caseItem.context}</p>
-            <p>{caseItem.initialState}</p>
-            {caseItem.quote ? <blockquote className="case-owner-quote">«{caseItem.quote}»</blockquote> : null}
-            <p className="case-stakes"><strong>Что было на кону:</strong> {caseItem.stakes}</p>
+        <section className={detail.section} aria-labelledby="case-before-after">
+          <div className={detail.sectionTitle}><span>01 / {item.sections.pain}</span><h2 id="case-before-after">{item.sections.change}</h2></div>
+          <div className={detail.comparison}>
+            {item.beforeAfter.map((pair, index) => <div className={detail.comparisonRow} key={`${index}-${pair.before}`}>
+              <div><span>{ui.detail.before}</span><p>{pair.before}</p></div>
+              <span className={detail.arrow} aria-hidden="true">→</span>
+              <div><span>{ui.detail.after}</span><p>{pair.after}</p></div>
+            </div>)}
           </div>
         </section>
 
-        <section className="case-story-block" aria-labelledby="case-diagnostics">
-          <div>
-            <span>Диагностика</span>
-            <h2 id="case-diagnostics">Что показали данные</h2>
+        {item.chart ? <section className={`${detail.section} ${detail.chartSection}`} aria-labelledby="case-chart-title">
+          <div className={detail.sectionTitle}><span>02 / {ui.detail.dynamics}</span><h2 id="case-chart-title">{item.chart.title}</h2></div>
+          <div className={detail.chartPanel}>
+            <div className={detail.bars} role="img" aria-label={`${item.chart.title}: ${item.chart.items.map((bar) => `${bar.label} ${bar.display}`).join(", ")}`}>
+              {item.chart.items.map((bar) => <div className={detail.barColumn} key={bar.label}>
+                <strong>{bar.display}</strong>
+                <div className={detail.barTrack}><div style={{ height: `${(bar.value / maxBar) * 100}%` }} /></div>
+                <span>{bar.label}</span>
+              </div>)}
+            </div>
+            <div className={detail.chartCaption}><p>{item.chart.caption}</p><div><span>{item.chart.resultLabel}</span><strong>{item.chart.resultValue}</strong><small>{item.chart.resultNote}</small></div></div>
           </div>
-          <div className="case-diagnostic-grid">
-            {caseItem.diagnostics.map((item) => (
-              <article key={item.label}>
-                <span>{item.label}</span>
-                <p>{item.text}</p>
-              </article>
-            ))}
+        </section> : null}
+
+        {item.metrics ? <section className={`${detail.section} ${detail.metricSection}`} aria-labelledby="case-metrics-title">
+          <div className={detail.sectionTitle}><span>02 / {ui.detail.calculation}</span><h2 id="case-metrics-title">{item.sections.capital}</h2></div>
+          <div className={detail.metricsGrid}>{item.metrics.map((metric) => <div key={metric.value}><strong>{metric.value}</strong><p>{metric.label}</p></div>)}</div>
+          {item.comparisonChart ? <div className={detail.chartPanel}>
+            <div className={detail.chartHeading}><span>{ui.detail.compare}</span><h3>{item.comparisonChart.title}</h3></div>
+            <div className={detail.horizontalBars} role="img" aria-label={`${item.comparisonChart.title}: ${item.comparisonChart.items.map((bar) => `${bar.label} ${bar.display}`).join(", ")}`}>
+              {item.comparisonChart.items.map((bar) => <div className={detail.horizontalBar} key={bar.label}><span>{bar.label}</span><div><i style={{ width: `${(bar.value / maxBar) * 100}%` }} /></div><strong>{bar.display}</strong></div>)}
+            </div>
+            <p className={detail.chartNote}>{item.comparisonChart.caption}</p>
+          </div> : null}
+        </section> : null}
+
+        {item.decision ? <section className={`${detail.section} ${detail.decisionSection}`} aria-labelledby="case-decision-title">
+          <div className={detail.sectionTitle}><span>02 / {ui.detail.scenarios}</span><h2 id="case-decision-title">{item.decision.title}</h2></div>
+          <div className={detail.decisionGrid}>{item.decision.items.map((option) => <article className={detail[`decision_${option.tone}` as "decision_muted" | "decision_accent" | "decision_risk"]} key={option.label}><span>{option.label}</span><p>{option.text}</p></article>)}</div>
+        </section> : null}
+
+        {item.threshold ? <section className={`${detail.section} ${detail.thresholdSection}`} aria-labelledby="case-threshold-title">
+          <div className={detail.sectionTitle}><span>02 / {ui.detail.payments}</span><h2 id="case-threshold-title">{item.threshold.title}</h2></div>
+          <div className={detail.thresholdPanel}>
+            <div><span>{item.threshold.subtitle}</span><p>{item.threshold.text}</p></div>
+            <div className={detail.thresholdVisual} role="img" aria-label={item.threshold.chartLabel}>
+              <div className={detail.thresholdAxis}><i /><i /><i /><i /></div>
+              <div className={detail.thresholdLine} />
+              <div className={detail.thresholdMin} />
+              <span>{ui.detail.balanceLabel}</span>
+            </div>
+            <small>{item.threshold.caption}</small>
           </div>
+        </section> : null}
+
+        <section className={detail.section} aria-labelledby="case-process-title">
+          <div className={detail.sectionTitle}><span>03 / {ui.detail.process}</span><h2 id="case-process-title">{item.sections.work}</h2></div>
+          <ol className={detail.steps}>
+            {item.steps.map((step, index) => <li key={step.title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}
+          </ol>
         </section>
 
-        <section className="case-story-block" aria-labelledby="case-process">
-          <div>
-            <span>Работа</span>
-            <h2 id="case-process">Что сделали</h2>
-          </div>
-          <div className="case-process-content">
-            <ol className="case-process-list">
-              {caseItem.process.map((item, index) => (
-                <li key={item.title}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <strong>{item.title}</strong>
-                    <p>{item.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            {caseItem.implementationImage ? (
-              <figure className="case-implementation-image">
-                <Image
-                  src={caseItem.implementationImage.src}
-                  alt={caseItem.implementationImage.alt}
-                  width={1865}
-                  height={923}
-                  sizes="(max-width: 980px) 100vw, 720px"
-                />
-                <figcaption>{caseItem.implementationImage.caption}</figcaption>
-              </figure>
-            ) : null}
-          </div>
+        <section className={detail.cta}>
+          <div><span>{ui.detail.ctaEyebrow}</span><h2>{item.cta.title}</h2><p>{item.cta.text}</p><small>@{home.contact.telegramUsername.replace(/^@/, "")} · {ui.detail.contactDuration}</small></div>
+          <Link href={contactUrl} target="_blank" rel="noreferrer">{ui.detail.writeTelegram} <span aria-hidden="true">↗</span></Link>
         </section>
-
-        {caseItem.cashCorridor ? (
-          <section className="case-cash-corridor" aria-labelledby="case-cash-corridor">
-            <div className="case-corridor-copy">
-              <p className="kicker">Платёжный календарь / коридор остатков</p>
-              <h2 id="case-cash-corridor">{caseItem.cashCorridor.title}</h2>
-              <p>{caseItem.cashCorridor.lead}</p>
-            </div>
-            <figure className="case-corridor-figure">
-              <div className="case-corridor-legend" aria-hidden="true">
-                <span><i className="case-corridor-min-key" />Минимальная граница</span>
-                <span><i className="case-corridor-max-key" />Максимальная граница</span>
-                <span><i className="case-corridor-balance-key" />Общий остаток</span>
-              </div>
-              <div className="case-corridor-scroll">
-                <div className="case-corridor-chart" role="img" aria-label={`Остатки по дням месяца. Минимальная граница ${caseItem.cashCorridor.minimum.toLocaleString("ru-RU")} рублей`}>
-                  <div className="case-corridor-line case-corridor-line-max"><span>{caseItem.cashCorridor.maximum.toLocaleString("ru-RU")} ₽</span></div>
-                  <div className="case-corridor-line case-corridor-line-min" style={{ bottom: `${(caseItem.cashCorridor.minimum / caseItem.cashCorridor.maximum) * 100}%` }}><span>{caseItem.cashCorridor.minimum.toLocaleString("ru-RU")} ₽</span></div>
-                  <div className="case-corridor-bars">
-                    {caseItem.cashCorridor.balances.map((balance, index) => (
-                      <div className="case-corridor-day" key={`${index + 1}-${balance}`}>
-                        <div
-                          className={`case-corridor-bar ${balance < caseItem.cashCorridor!.minimum ? "case-corridor-bar-risk" : ""}`}
-                          style={{ height: `${(balance / caseItem.cashCorridor!.maximum) * 100}%` }}
-                          title={`${index + 1}-й день: ${balance.toLocaleString("ru-RU")} ₽`}
-                        />
-                        <span>{index + 1}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              <figcaption>{caseItem.cashCorridor.caption}</figcaption>
-            </figure>
-          </section>
-        ) : null}
-
-        {caseItem.dealMix ? (
-          <section className="case-deal-growth" aria-labelledby="case-deal-growth">
-            <div className="case-deal-growth-copy">
-              <p className="kicker">Регулярная работа / одно решение</p>
-              <h2 id="case-deal-growth">{caseItem.dealMix.title}</h2>
-              <p>{caseItem.dealMix.lead}</p>
-            </div>
-            <div className="case-deal-charts" aria-label="Изменение доли сделок по выкупным автомобилям">
-              {caseItem.dealMix.years.map((year) => {
-                const secondEdge = year.targetShare + year.secondShare;
-                return (
-                  <article key={year.year}>
-                    <div
-                      className="case-deal-pie"
-                      style={{ background: `conic-gradient(var(--green) 0 ${year.targetShare}%, #8fb8dd ${year.targetShare}% ${secondEdge}%, #f6c95d ${secondEdge}% 100%)` }}
-                      role="img"
-                      aria-label={`${year.year}: доля сделок по выкупным автомобилям ${year.targetShare.toLocaleString("ru-RU")}%`}
-                    >
-                      <span>{year.targetShare.toLocaleString("ru-RU")}%</span>
-                    </div>
-                    <strong>{year.year}</strong>
-                    <p>доля сделок по выкупным автомобилям</p>
-                  </article>
-                );
-              })}
-            </div>
-            <div className="case-deal-result">
-              <span>Результат решения</span>
-              <strong>{caseItem.dealMix.result}</strong>
-              <p>{caseItem.dealMix.forecast}</p>
-            </div>
-          </section>
-        ) : null}
-
-        {caseItem.capitalEfficiency ? (
-          <section className="case-capital-efficiency" aria-labelledby="case-capital-efficiency">
-            <div className="case-capital-copy">
-              <p className="kicker">Расчёт / оборачиваемость капитала</p>
-              <h2 id="case-capital-efficiency">{caseItem.capitalEfficiency.title}</h2>
-              <p>{caseItem.capitalEfficiency.lead}</p>
-            </div>
-            <div className="case-capital-table-wrap">
-              <table className="case-capital-table">
-                <caption>Скорость оборота товара и капитала</caption>
-                <thead>
-                  <tr><th>Показатель</th><th>Расчёт</th><th>Значение</th></tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Товар на складе</td>
-                    <td>От получения до продажи</td>
-                    <td>{caseItem.capitalEfficiency.warehouseDays.toLocaleString("ru-RU")} дня</td>
-                  </tr>
-                  <tr>
-                    <td>Полный цикл капитала</td>
-                    <td>Предоплата → производство → доставка → продажа → выплата</td>
-                    <td>{caseItem.capitalEfficiency.capitalCycleDays.toLocaleString("ru-RU")} дня</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div className="case-capital-formula" aria-label="Расчёт доходности вложенного капитала">
-              <div><span>Вложенный капитал</span><strong>{caseItem.capitalEfficiency.investedCapital}</strong></div>
-              <i aria-hidden="true">→</i>
-              <div><span>Чистая прибыль в месяц</span><strong>{caseItem.capitalEfficiency.monthlyProfit}</strong></div>
-              <i aria-hidden="true">=</i>
-              <div className="case-capital-formula-result"><span>Доходность</span><strong>{caseItem.capitalEfficiency.monthlyReturn} в месяц</strong><small>{caseItem.capitalEfficiency.annualReturn} в год без реинвестирования</small></div>
-            </div>
-            <div className="case-capital-decision">
-              <div><span>Привлечено</span><strong>{caseItem.capitalEfficiency.loanAmount}</strong></div>
-              <div><span>Стоимость денег</span><strong>{caseItem.capitalEfficiency.loanRate}</strong></div>
-              <p>{caseItem.capitalEfficiency.conclusion}</p>
-            </div>
-          </section>
-        ) : null}
-
-        <section className="case-before-after" aria-labelledby="case-results">
-          <div className="case-results-head">
-            <p className="kicker">Итог / До и после</p>
-            <h2 id="case-results">Что изменилось для собственника</h2>
-          </div>
-          <div className="case-outcome">
-            <span>Ключевой результат</span>
-            <strong>{caseItem.keyMetric}</strong>
-            <p>{caseItem.outcomeLabel}</p>
-          </div>
-          <div className="case-before-after-grid">
-            {caseItem.beforeAfter.map((item) => (
-              <article key={item.before}>
-                <div>
-                  <span>Было</span>
-                  <p>{item.before}</p>
-                </div>
-                <div>
-                  <span>Стало</span>
-                  <p>{item.after}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-          <ul className="case-results-list">
-            {caseItem.results.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </section>
-
-        <section className="case-proof-cta" aria-label="Доверие и следующий шаг">
-          <div>
-            <span>Доверие</span>
-            <p>{caseItem.proofNote}</p>
-            <p>Если в бизнесе похожая ситуация, диагностика начинается с текущих отчётов, платежей и решения, которое собственнику нужно принять.</p>
-          </div>
-          <a className="button button-light" href="https://t.me/andrey_findir" target="_blank" rel="noreferrer" aria-label={`${caseItem.ctaText} в Telegram`}>
-            {caseItem.ctaText} <span aria-hidden="true">↗</span>
-          </a>
-        </section>
-
-        <section className="case-detail-archive" aria-label="Подробности исходной работы">
-          <section>
-            <span>Найденные причины</span>
-            <ul>
-              {caseItem.causes.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </section>
-          <section>
-            <span>Выполненные работы</span>
-            <ul>
-              {caseItem.workDone.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </section>
-        </section>
-
-        <nav className="case-detail-nav" aria-label="Другие кейсы">
-          <div>
-            <span>Другие кейсы</span>
-            <div>
-              {otherCases.map((item) => (
-                <Link href={`/cases/${item.slug}`} key={item.slug}>{item.niche}</Link>
-              ))}
-            </div>
-          </div>
-          <BackLink href="/cases">Вернуться в каталог</BackLink>
+        {item.note ? <p className={detail.note}>{item.note}</p> : null}
+        <nav className={detail.nextCase} aria-label={ui.detail.allCasesNavLabel}>
+          <Link href="/cases">{ui.detail.returnToCases}</Link>
+          {getCases().filter((other) => other.slug !== item.slug).map((other) => <Link href={`/cases/${other.slug}`} key={other.slug}>{other.listing.name} ↗</Link>)}
         </nav>
       </article>
-      <ContactCta compact />
-      <Footer />
+      <CaseFooter />
     </main>
   );
 }

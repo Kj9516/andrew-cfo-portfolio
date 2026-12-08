@@ -1,0 +1,38 @@
+{
+  "catalog": {
+    "title": "Кейсы",
+    "heading": "Что показали цифры и что изменили решения",
+    "columns": {
+      "niche": "Ниша",
+      "turnover": "Оборот в год",
+      "result": "Результат",
+      "summary": "Что сделали"
+    },
+    "viewCase": "Смотреть кейс",
+    "disclaimer": "Кейсы описаны без названий клиентов и конфиденциальных выгрузок."
+  },
+  "detail": {
+    "allCases": "← Все кейсы",
+    "caseCounter": "КЕЙС {current} ИЗ {total}",
+    "factsLabel": "О проекте",
+    "quoteCaption": "Собственник студии, начало работы",
+    "turnoverLabel": "оборот в год",
+    "resultLabel": "РЕЗУЛЬТАТ",
+    "before": "БЫЛО",
+    "after": "СТАЛО",
+    "dynamics": "ДИНАМИКА",
+    "calculation": "РАСЧЁТ",
+    "scenarios": "СЦЕНАРИИ",
+    "payments": "ПЛАТЁЖНЫЙ КАЛЕНДАРЬ",
+    "process": "ПРОЦЕСС",
+    "compare": "СРАВНЕНИЕ",
+    "meetingOffer": "20–30 минут · Aqliro отдаю бесплатно",
+    "contactDuration": "20–30 минут",
+    "ctaEyebrow": "ОБСУДИМ ВАШУ ЗАДАЧУ",
+    "writeTelegram": "Написать в Telegram",
+    "returnToCases": "← Вернуться ко всем кейсам",
+    "allCasesNavLabel": "Навигация по кейсам",
+    "balanceLabel": "ОСТАТОК",
+    "footerCopyright": "© {year} Андрей Сусленков"
+  }
+}

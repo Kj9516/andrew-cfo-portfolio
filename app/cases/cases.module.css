@@ -1,0 +1,25 @@
+.page{min-height:100vh;background:#f5f4ef;color:#0d1014}
+.caseHeader{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 max(32px,calc((100% - 1280px)/2));border-bottom:1px solid #0d1014;font-size:13px;font-weight:550}
+.caseHeader a:last-child{font:400 12px var(--font-mono,ui-monospace,monospace)}
+.caseHeader a:hover,.caseFooter a:hover{color:#1f3bd1}
+.caseFooter{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:21px max(32px,calc((100% - 1280px)/2));background:#0d1014;color:#c9ccc6;font:400 11px var(--font-mono,ui-monospace,monospace)}
+.caseFooter a:first-child{color:#f5f4ef;font-family:inherit;font-weight:500}
+.catalog{width:min(1280px,calc(100% - 64px));margin:0 auto;padding:88px 0 104px}
+.catalogHead{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px 64px;align-items:start;margin-bottom:48px}
+.eyebrow{font:500 13px var(--font-mono,ui-monospace,monospace);letter-spacing:.08em;text-transform:uppercase;color:#5a5f66}
+.catalogHead h1{max-width:900px;margin:0;font-size:clamp(36px,5vw,64px);font-weight:400;line-height:1.04;letter-spacing:-.045em}
+.tableWrap{overflow-x:auto}
+.table{width:100%;min-width:860px;border-collapse:collapse;text-align:left}
+.table th,.table td{padding:22px 20px 22px 0;border-bottom:1px solid #c9ccc6;vertical-align:top}
+.table thead th{padding-top:0;color:#5a5f66;font:500 12px var(--font-mono,ui-monospace,monospace);letter-spacing:.04em}
+.table tbody th{width:20%;font-size:16px;font-weight:600}
+.table tbody th a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.table tbody th small{display:block;margin-top:6px;color:#5a5f66;font-size:13px;font-weight:400}
+.table td:nth-child(2){width:16%}.table td:nth-child(3){width:24%}.table td:last-child{width:40%;color:#5a5f66}
+.numeric{font:400 15px var(--font-mono,ui-monospace,monospace);white-space:nowrap}
+.result{font:500 21px var(--font-mono,ui-monospace,monospace);letter-spacing:-.02em}
+.table p{margin:0 0 8px;line-height:1.55}
+.rowLink{color:#0d1014;font:400 13px var(--font-mono,ui-monospace,monospace)}
+.rowLink:hover,.table tbody th a:hover{color:#1f3bd1}
+.disclaimer{margin:24px 0 0;color:#5a5f66;font-size:13px}
+@media(max-width:760px){.catalog{width:calc(100% - 40px);padding:60px 0 72px}.catalogHead{grid-template-columns:1fr;gap:16px;margin-bottom:34px}.catalogHead h1{font-size:clamp(36px,10vw,52px)}.caseHeader,.caseFooter{padding-inline:20px}.caseFooter{align-items:flex-start;flex-direction:column;gap:10px}}

@@ -1,42 +1,50 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CaseGrid, ContactCta, Footer, Header, PageHeader } from "../components";
-import { cases } from "../data";
-
-const orderedCases = [...cases].sort((a, b) => a.order - b.order);
+import { getCaseListings } from "./data";
+import ui from "../../content/case-ui.json";
+import { CaseFooter, CaseHeader } from "./chrome";
+import styles from "./cases.module.css";
 
 export const metadata: Metadata = {
   title: "Кейсы — Андрей Сусленков",
-  description: "Кейсы по ДДС, ОПиУ, платёжному календарю и финансовым решениям для собственников бизнеса.",
+  description: "Примеры задач и решений в управленческом учёте и финансах.",
   alternates: { canonical: "/cases" },
-  openGraph: {
-    title: "Кейсы — Андрей Сусленков",
-    description: "Примеры задач, где управленческий учёт помог найти причину проблемы и принять решение.",
-    url: "/cases",
-    type: "website",
-  },
 };
 
 export default function CasesPage() {
+  const items = getCaseListings();
+
   return (
-    <main className="cases-page">
-      <Header />
-      <PageHeader
-        kicker="Кейсы"
-        title="Истории, где цифры меняли решение собственника"
-      />
-      <section className="cases-catalog shell" aria-label="Список кейсов">
-        <div className="catalog-heading">
-          <span>Разборы</span>
-          <span>{orderedCases.length} кейса</span>
+    <main className={styles.page}>
+      <CaseHeader />
+      <section className={styles.catalog}>
+        <div className={styles.catalogHead}>
+          <span className={styles.eyebrow}>{ui.catalog.title}</span>
+          <h1>{ui.catalog.heading}</h1>
         </div>
-        <CaseGrid items={orderedCases} getHref={(caseItem) => `/cases/${caseItem.slug}`} />
-        <div className="catalog-actions">
-          <Link className="button button-ghost-light" href="/pricing">Смотреть форматы работы</Link>
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr><th>{ui.catalog.columns.niche}</th><th>{ui.catalog.columns.turnover}</th><th>{ui.catalog.columns.result}</th><th>{ui.catalog.columns.summary}</th></tr>
+            </thead>
+            <tbody>
+              {items.map(({ slug, listing }) => (
+                <tr key={slug}>
+                  <th scope="row">
+                    <Link href={`/cases/${slug}`}>{listing.name}</Link>
+                    {listing.note ? <small>{listing.note}</small> : null}
+                  </th>
+                  <td className={styles.numeric}>{listing.turnover}</td>
+                  <td className={styles.result}>{listing.result}</td>
+                  <td><p>{listing.summary}</p><Link className={styles.rowLink} href={`/cases/${slug}`}>{ui.catalog.viewCase} <span aria-hidden="true">↗</span></Link></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
+        <p className={styles.disclaimer}>{ui.catalog.disclaimer}</p>
       </section>
-      <ContactCta compact />
-      <Footer />
+      <CaseFooter />
     </main>
   );
 }
