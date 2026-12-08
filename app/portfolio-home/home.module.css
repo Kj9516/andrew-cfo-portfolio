@@ -55,6 +55,8 @@
 .dark { background: var(--ink); color: var(--paper); }
 .dark .eyebrow { color: var(--night-muted); }
 .numbers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* `.home dl` resets margins with higher specificity; restore the shared page grid centering. */
+.home .numbers { margin-inline: auto; }
 .numbers > div { display: flex; flex-direction: column; gap: 8px; padding: 40px 24px; border-right: 1px solid var(--night-line); }
 .numbers > div:first-child { padding-left: 0; }
 .numbers > div:last-child { padding-right: 0; border-right: 0; }
