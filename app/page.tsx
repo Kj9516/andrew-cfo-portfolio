@@ -15,12 +15,14 @@ import { getCases } from "./cases/data";
 import { Page, Header, Hot, Go, Consult, Questions } from "./components";
 import { Calculator } from "./mint/Calculator";
 import { Stories, AqliroDemo } from "./mint/Stories";
+import { AqliroPuzzle } from "./mint/AqliroPuzzle";
 import { Glint } from "./mint/Glint";
 import { Portrait } from "./mint/Portrait";
 import "./mint/issue.css";
 import "./mint/portrait.css";
 import "./mint/motion-components.css";
 import "./mint/mint-motion.css";
+import "./mint/aqliro-puzzle.css";
 
 function Introduction() {
   const [first, ...rest] = hero.heading.split(" ");
@@ -66,7 +68,6 @@ function CaseShelf() {
           <p>{cases.description}</p>
         </div>
         <Stories items={items} previous={cases.previous} next={cases.next} label={cases.heading} />
-        <p className="quiet">{cases.note}</p>
         <Go href="/cases">{cases.readLink}</Go>
       </div>
     </section>
@@ -87,18 +88,7 @@ function Accounting() {
           <h2 id="system-name">{system.heading}</h2>
           <p>{system.description}</p>
         </div>
-        <div className="source">
-          <h3>{system.how}</h3>
-          <div>
-            {system.features.map((f) => (
-              <p key={f.title}>
-                <b>{f.title}</b>
-                {f.description.startsWith("—") ? "\u00a0" : " "}
-                {f.description}
-              </p>
-            ))}
-          </div>
-        </div>
+        <AqliroPuzzle />
         <AqliroDemo demo={system.demo} />
         <div className="source transfer">
           <h3>{system.handover}</h3>

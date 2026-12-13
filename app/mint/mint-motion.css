@@ -86,6 +86,9 @@ button {
 .showroom {
   margin: clamp(21px, 3 * var(--step), 48px) 0;
 }
+.showroom + .go {
+  margin-top: 0;
+}
 .showroom .console,
 .showroom .carousel {
   padding-inline: 0;

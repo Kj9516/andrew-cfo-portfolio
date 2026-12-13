@@ -1,0 +1,217 @@
+/* Крои у соседей зеркальны. Вся механика изолирована внутри раздела Aqliro. */
+#aqliro .aqp {
+  grid-template-columns: minmax(0, 40%) minmax(0, 56%);
+  grid-template-areas: "heading stage" "copy stage";
+  grid-template-rows: min-content 1fr;
+  row-gap: 1.1em;
+}
+.aqp h3 {
+  grid-area: heading;
+}
+.aqp-copy {
+  grid-area: copy;
+}
+.aqp-stage {
+  grid-area: stage;
+  align-self: center;
+  display: grid;
+  justify-items: center;
+  margin: 0;
+}
+.aqp-stage [data-puzzle-scene] {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+  transform: rotate(-1.7deg);
+  text-anchor: middle;
+  fill: var(--night);
+  font-family: Golos, Arial, sans-serif;
+  font-weight: 730;
+  letter-spacing: -0.038em;
+}
+.aqp-stage .aqp-cut {
+  stroke: var(--night);
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+}
+.aqp-stage [data-puzzle-replay] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 44px;
+  padding: 0.48em 0.64em;
+  color: var(--sheet);
+  font-size: clamp(15px, 1.2 * var(--step), 20px);
+  font-weight: 600;
+  margin-top: 0.35em;
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+  text-decoration-thickness: 1px;
+}
+.aqp-stage [data-puzzle-replay]:hover {
+  color: var(--aqua);
+}
+.aqp-stage [data-puzzle-replay][hidden] {
+  display: none;
+}
+.aqp-stage [data-puzzle-replay] svg {
+  width: 1.22em;
+  height: 1.22em;
+  transition: transform 0.5s var(--ease);
+}
+.aqp-stage [data-puzzle-replay]:hover svg {
+  transform: rotate(-80deg);
+}
+.aqp-stage :is([data-piece], .aqp-board, .aqp-assembly, .aqp-click) {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.aqp-stage .aqp-click {
+  opacity: 0;
+}
+
+/* Смещения модулей до сборки. */
+.aqp-stage [data-piece="deals"] {
+  --px: -38px;
+  --py: -43px;
+  --pr: -6deg;
+  --delay: 260ms;
+}
+.aqp-stage [data-piece="operations"] {
+  --px: 38px;
+  --py: -54px;
+  --pr: 5deg;
+  --delay: 650ms;
+}
+.aqp-stage [data-piece="receivables"] {
+  --px: 67px;
+  --py: 4px;
+  --pr: 5deg;
+  --delay: 1070ms;
+}
+.aqp-stage [data-piece="client"] {
+  --px: 15px;
+  --py: 64px;
+  --pr: -3deg;
+  --delay: 1470ms;
+}
+.aqp-stage [data-piece="bi"] {
+  --px: -67px;
+  --py: 4px;
+  --pr: -8deg;
+  --delay: 1870ms;
+}
+
+@media (max-width: 960px) {
+  #aqliro .aqp {
+    grid-template-columns: 100%;
+    grid-template-areas: "heading" "stage" "copy";
+    grid-template-rows: auto;
+    row-gap: 1em;
+  }
+  .aqp-stage {
+    width: 100%;
+    max-width: 570px;
+    justify-self: center;
+  }
+  .aqp-copy p {
+    max-width: none;
+  }
+}
+@media (max-width: 450px) {
+  .aqp-stage [data-puzzle-scene] {
+    width: 104%;
+    max-width: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aqp[data-state="waiting"] .aqp-board {
+    opacity: 0;
+  }
+  .aqp[data-state="waiting"] .aqp-assembly {
+    transform: translateY(21px) rotate(-2deg) scale(0.93);
+  }
+  .aqp[data-state="waiting"] [data-piece]:not([data-piece="core"]) {
+    transform: translate(var(--px), var(--py)) rotate(var(--pr));
+  }
+  .aqp-play .aqp-board {
+    animation: aqp-slot-rise 0.84s 2.46s cubic-bezier(0.19, 0.85, 0.26, 1) both;
+  }
+  .aqp-play .aqp-assembly {
+    animation: aqp-dock 4.25s cubic-bezier(0.35, 0.01, 0.1, 1) both;
+  }
+  .aqp-play [data-piece]:not([data-piece="core"]) {
+    animation: aqp-seat 0.61s var(--delay) cubic-bezier(0.33, 0.05, 0.15, 1) both;
+  }
+  .aqp-play [data-piece="core"] {
+    animation: aqp-core 0.45s both;
+  }
+  .aqp-play .aqp-click {
+    animation: aqp-click 0.45s 3.89s ease-out both;
+  }
+}
+@keyframes aqp-core {
+  from {
+    transform: scale(0.75);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes aqp-seat {
+  from {
+    transform: translate(var(--px), var(--py)) rotate(var(--pr));
+  }
+  72% {
+    transform: translate(calc(var(--px) * -0.042), calc(var(--py) * -0.042)) rotate(0deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes aqp-slot-rise {
+  from {
+    opacity: 0;
+    transform: translateY(72px) rotate(6deg) scale(0.88);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes aqp-dock {
+  0%,
+  57% {
+    transform: translateY(21px) rotate(-2deg) scale(0.93);
+  }
+  74%,
+  79% {
+    transform: translate(-18px, -46px) rotate(3.4deg) scale(0.92);
+  }
+  92% {
+    transform: translateY(3px) rotate(0) scale(1);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes aqp-click {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.025);
+  }
+}

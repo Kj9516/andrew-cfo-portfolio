@@ -85,10 +85,16 @@ for (const needle of [
   'type="range"',
   'id="fall"',
   'data-r3="result"',
+  'id="aqliro-puzzle"',
+  'data-puzzle-scene',
+  'data-puzzle-replay',
   'id="mode0"',
   'id="panel0"',
 ]) {
   has(front.includes(needle), "Home: missing " + needle);
+}
+for (const part of ["core", "deals", "operations", "receivables", "client", "bi"]) {
+  has(front.includes('data-piece="' + part + '"'), "Missing Aqliro piece: " + part);
 }
 for (const item of caseFiles) {
   const path = "/cases/" + item.slug;
