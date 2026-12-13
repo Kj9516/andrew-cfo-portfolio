@@ -1,0 +1,323 @@
+:root {
+  --ease: cubic-bezier(0.19, 0.82, 0.25, 1);
+  --ruby: var(--violet);
+  --pad: max(4vw, (100vw - 1620px) / 2);
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+.page-index .hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--aqua);
+}
+.hero .top {
+  position: relative;
+  z-index: 5;
+}
+.hero > .launch {
+  position: relative;
+  z-index: auto;
+}
+.mint-track {
+  position: absolute;
+  inset: auto 0 4%;
+  height: 35%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.115;
+  filter: grayscale(1) sepia(0.72) hue-rotate(115deg) saturate(1.1);
+  mix-blend-mode: multiply;
+}
+.mint-track img,
+.mint-track canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mint-track canvas {
+  visibility: hidden;
+}
+.mint-track.loaded canvas {
+  visibility: visible;
+}
+.mint-track.loaded picture {
+  visibility: hidden;
+}
+.motion-chart {
+  color: var(--aqua);
+  margin: 16px 0 0;
+  height: clamp(48px, 7.6vw, 122px);
+  width: 100%;
+}
+.motion-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+.motion-chart path {
+  stroke: currentColor;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.motion-chart path.axis,
+.motion-chart .drop-line {
+  opacity: 0.42;
+  stroke-dasharray: 4 6;
+}
+.motion-chart circle {
+  fill: currentColor;
+  stroke: var(--night);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+#cases {
+  overflow: clip;
+}
+.showroom {
+  margin: clamp(21px, 3vw, 48px) 0;
+}
+.showroom .console,
+.showroom .carousel {
+  padding-inline: 0;
+}
+.showroom.ready .carousel {
+  padding-inline: 14%;
+}
+.names {
+  gap: clamp(12px, 2vw, 30px);
+  flex-wrap: wrap;
+}
+.names button {
+  color: var(--night);
+  min-height: 44px;
+}
+.names button[aria-pressed="true"],
+.names button:hover {
+  color: var(--violet);
+  border-color: var(--violet);
+}
+.prevnext {
+  gap: 12px;
+}
+.prevnext button {
+  border-color: var(--night);
+}
+.prevnext button:hover {
+  background: var(--night);
+  color: var(--sheet);
+}
+.story,
+.module-art {
+  color: var(--night);
+  background: linear-gradient(100deg, var(--sheet) 0%, var(--tintpaper, var(--sheet)) 100%);
+  box-shadow: inset 0 0 0 1px #26133339;
+}
+.color0 {
+  --tintpaper: #d6fff1;
+  --tint: 145deg;
+}
+.color1 {
+  --tintpaper: #fcebd0;
+  --tint: 24deg;
+}
+.color2 {
+  --tintpaper: #ede2ff;
+  --tint: 228deg;
+}
+.color3 {
+  --tintpaper: #d9fff5;
+  --tint: 150deg;
+}
+.story {
+  border-radius: 3px;
+}
+.story::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: repeating-linear-gradient(102deg, #26133306 0 1px, transparent 1px 4px);
+}
+.story > a {
+  background: linear-gradient(90deg, #fff9e8 2%, #fff9e8da 35%, #fff9e847 54%, transparent 86%);
+  text-decoration: none;
+  color: inherit;
+}
+.story a:focus-visible {
+  outline-color: var(--violet);
+}
+.story h3 {
+  font-weight: 750;
+  line-height: 1.05;
+  max-width: 92%;
+  color: var(--night);
+}
+.story .gem,
+.module-art .gem {
+  filter: hue-rotate(var(--tint, 0deg)) saturate(0.52) drop-shadow(0 18px 16px #2613333b);
+  opacity: 0.78;
+}
+.story .gem {
+  top: 10%;
+  right: -2%;
+  width: 49%;
+}
+.mark strong {
+  font-weight: 780;
+  color: var(--violet);
+  font-size: clamp(48px, 9.2cqw, 126px);
+}
+.mark span {
+  font-weight: 610;
+}
+.ready .story p {
+  max-width: 57%;
+  font-size: clamp(15px, 1.8cqw, 23px);
+}
+.ready .story > a {
+  min-height: clamp(305px, 33vw, 500px);
+}
+#aqliro .lab {
+  margin-top: 3.6vw;
+  border-color: #fff7;
+}
+#aqliro .choices button {
+  border-color: #fff7;
+}
+#aqliro .choices button[aria-pressed="true"],
+#aqliro .choices button:hover {
+  color: var(--aqua);
+}
+.module-art {
+  border-radius: 4px;
+  height: clamp(220px, 26vw, 480px);
+}
+.module-art::after {
+  display: none;
+}
+.module-art path {
+  stroke: var(--violet);
+}
+.module-art svg {
+  filter: none;
+}
+.module-art .ends {
+  color: var(--night);
+  font-weight: 620;
+}
+.module-body h3 {
+  font-weight: 700;
+}
+.module-body p {
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .mint-track {
+    height: 26%;
+    bottom: 25%;
+    opacity: 0.115;
+  }
+  .showroom .console {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .console .prevnext {
+    align-self: flex-end;
+  }
+  .names {
+    gap: 3px 15px;
+  }
+  .showroom.ready .carousel {
+    padding-inline: 0;
+  }
+  .showroom .carousel {
+    grid-template-columns: 1fr;
+  }
+  .ready .story > a,
+  .story > a {
+    min-height: 352px;
+    padding: 7cqw;
+  }
+  .story h3 {
+    font-size: clamp(22px, 8cqw, 40px);
+  }
+  .story .gem {
+    top: 16%;
+    width: 58%;
+    opacity: 0.55;
+  }
+  .ready .story p,
+  .story p {
+    max-width: 100%;
+    width: 100%;
+    margin-top: 13px;
+    font-size: 16px;
+  }
+  .mark strong {
+    font-size: clamp(42px, 14cqw, 72px);
+    white-space: normal;
+  }
+  .mark span {
+    font-size: 16px;
+  }
+  .story {
+    min-width: 0;
+  }
+  #aqliro .lab {
+    display: block;
+    margin-top: 27px;
+    padding-top: 20px;
+  }
+  .choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 17px;
+  }
+  .choices button {
+    min-height: 44px;
+    font-size: clamp(15px, 4.5vw, 22px);
+    gap: 4px;
+    line-height: 1.06;
+  }
+  .choices button small,
+  .choices button:after {
+    display: none;
+  }
+  .choices button[aria-pressed="true"] {
+    box-shadow: inset 0 -2px var(--aqua);
+  }
+  .module-body {
+    display: block;
+  }
+  .module-body h3 {
+    margin-bottom: 8px;
+  }
+  .module-art .gem {
+    left: 37%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mint-track {
+    display: none;
+  }
+  .ready .story .gem,
+  .module-art .gem,
+  .story[data-pos="0"] strong {
+    animation: none !important;
+    transition: none !important;
+  }
+}

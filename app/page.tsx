@@ -1,194 +1,206 @@
 import Image from "next/image";
-import Link from "next/link";
-import content from "../content/home.json";
-import { getCaseListings } from "./cases/data";
-import s from "./portfolio-home/home.module.css";
+import {
+  site,
+  hero,
+  calculator,
+  cases,
+  work,
+  system,
+  about,
+  materials,
+  faq,
+  contact,
+} from "../content/home.json";
+import { getCases } from "./cases/data";
+import { Page, Header, Hot, Go, Consult, Questions } from "./components";
+import { Calculator } from "./mint/Calculator";
+import { Stories, AqliroDemo } from "./mint/Stories";
+import { Glint } from "./mint/Glint";
+import { Portrait } from "./mint/Portrait";
+import "./mint/issue.css";
+import "./mint/portrait.css";
+import "./mint/motion-components.css";
+import "./mint/mint-motion.css";
 
-const { site, hero, numbers, cases, work, system, about, faq, contact } = content;
-const nav = [
-  { id: "cases", label: site.nav.cases },
-  { id: "work", label: site.nav.work },
-  { id: "system", label: site.nav.system },
-  { id: "about", label: site.nav.about },
-  { id: "contact", label: site.nav.contact },
-];
-const columns = [cases.columns.name, cases.columns.turnover, cases.columns.result, cases.columns.summary];
-
-function AqliroDemo() {
-  const demo = system.demo;
+function Introduction() {
+  const [first, ...rest] = hero.heading.split(" ");
   return (
-    <figure className={s.demo}>
-      <div className={s.demoSurface}>
-        <div className={s.demoHeader}>
-          <strong><span aria-hidden="true" className={s.demoMark}>{demo.mark}</span>{demo.company}</strong>
-          <span>{demo.page}</span>
+    <section className="hero" data-r3="hero">
+      <Header />
+      <Glint />
+      <div className="launch wrap" id="intro" tabIndex={-1}>
+        <div className="banner">
+          <div className="stock" aria-hidden="true">
+            <div className="fold" />
+          </div>
+          <h1 aria-label={hero.heading + " " + hero.stamp}>
+            <span>{first}</span> <span>{rest.join(" ")}</span> <b className="imprint">{hero.stamp}</b>
+          </h1>
         </div>
-        <dl className={s.demoMetrics}>
-          {demo.metrics.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-        </dl>
-        <table className={s.demoTable} aria-label={demo.caption}>
-          <thead><tr>{demo.columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-          <tbody>
-            {demo.payments.map(({ label, value, income }) => (
-              <tr key={label}><td>{label}</td><td className={income ? s.income : undefined}>{value}</td></tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="pitch">
+          <p className="reader">{hero.eyebrow}</p>
+          <Portrait alt={hero.photoAlt} />
+          <div className="explanation">
+            <p>{hero.description}</p>
+            <a className="byline" href="#aqliro">
+              {hero.systemNote}
+            </a>
+          </div>
+          <div className="invitation">
+            <Hot>{hero.callLink}</Hot>
+          </div>
+        </div>
       </div>
-      <figcaption>{demo.caption}</figcaption>
-    </figure>
+    </section>
+  );
+}
+
+function CaseShelf() {
+  const items = getCases().map(({ slug, card }) => ({ slug, card }));
+  if (!items.length) return null;
+  return (
+    <section id="cases" className="vanilla space" data-r3="cases">
+      <div className="wrap">
+        <div className="pair">
+          <h2>{cases.heading}</h2>
+          <p>{cases.description}</p>
+        </div>
+        <Stories items={items} previous={cases.previous} next={cases.next} label={cases.heading} />
+        <p className="quiet">{cases.note}</p>
+        <Go href="/cases">{cases.readLink}</Go>
+      </div>
+    </section>
+  );
+}
+
+function Accounting() {
+  return (
+    <section
+      id="aqliro"
+      className="purple space"
+      data-r3="aqliro"
+      tabIndex={-1}
+      aria-labelledby="system-name"
+    >
+      <div className="wrap" id="system">
+        <div className="core-head">
+          <h2 id="system-name">{system.heading}</h2>
+          <p>{system.description}</p>
+        </div>
+        <div className="source">
+          <h3>{system.how}</h3>
+          <div>
+            {system.features.map((f) => (
+              <p key={f.title}>
+                <b>{f.title}</b>
+                {f.description.startsWith("—") ? "\u00a0" : " "}
+                {f.description}
+              </p>
+            ))}
+          </div>
+        </div>
+        <AqliroDemo demo={system.demo} />
+        <div className="source transfer">
+          <h3>{system.handover}</h3>
+          <div>
+            {system.terms.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Formats() {
+  const price = work.pricing;
+  return (
+    <section className="vanilla space" id="process">
+      <div className="wrap" id="work">
+        <h2 id="formats">{work.heading}</h2>
+        <div className="formats">
+          {work.steps.map((step) => (
+            <article key={step.slug}>
+              <h3>{step.title}</h3>
+              <div>
+                <p>{step.description}</p>
+                <Go href={"/formats/" + step.slug}>{step.link}</Go>
+              </div>
+            </article>
+          ))}
+        </div>
+        {price && (
+          <div className="pair rates" id="prices">
+            <h2>{price.heading}</h2>
+            <div>
+              <p>
+                <strong>{price.startingAt}</strong> {price.description}
+              </p>
+              <p>{price.project}</p>
+              <Go href="/pricing">{price.link}</Go>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
 
 export default function Home() {
-  const caseListings = getCaseListings();
-  const telegram = "https://t.me/" + encodeURIComponent(contact.telegramUsername.replace(/^@/, ""));
+  const showStore = getCases().some((item) => item.slug === "internet-shop");
   return (
-    <div className={s.home}>
-      <a className={s.skip} href="#main-content">{site.skipLabel}</a>
-      <header className={s.header}>
-        <div className={s.headerInner}>
-          <span className={s.brand}>{site.name}</span>
-          <nav aria-label={site.navigationLabel} className={s.nav}>
-            {nav.map(({ id, label }) => (
-              <a className={id === "contact" ? s.navCta : undefined} key={id} href={"#" + id}>{label}</a>
-            ))}
-          </nav>
-        </div>
-      </header>
-      <main id="main-content">
-        <section className={s.hero} aria-labelledby="portfolio-heading">
-          <div className={s.heroContent}>
-            <div className={s.heroCopy}>
-              <span className={s.eyebrow}>{hero.eyebrow}</span>
-              <h1 id="portfolio-heading">{hero.heading}</h1>
-              <p>{hero.description}</p>
-            </div>
-            <div className={s.heroActions}>
-              <div className={s.callRow}>
-                <a className={s.button} href="#contact">{hero.callLink}</a>
-                <span>{hero.callNote}</span>
-              </div>
-              <div className={s.heroSystem}>
-                <span className={s.dot} aria-hidden="true" />
-                <strong>{hero.systemNote}</strong>
-                <a href="#system">{hero.systemLink}</a>
-              </div>
-            </div>
-          </div>
-          <figure className={s.portrait}>
-            <Image src="/portfolio/andrey-suslenkov.jpg" alt={hero.photoAlt} width={1000} height={1000} priority />
-            <figcaption><span>{site.name}</span><span>{hero.photoCaption}</span></figcaption>
-          </figure>
-        </section>
-        <section className={s.dark}>
-          <dl className={s.numbers}>
-            {numbers.map(({ value, label }) => <div key={label}><dt>{value}</dt><dd>{label}</dd></div>)}
-          </dl>
-        </section>
-        <section id="cases" className={s.cases} aria-labelledby="cases-heading">
-          <div className={s.sectionHeading}>
-            <span className={s.eyebrow}>{cases.eyebrow}</span>
-            <h2 id="cases-heading">{cases.heading}</h2>
-          </div>
-          <table className={s.casesTable} aria-labelledby="cases-heading">
-            <thead><tr>{columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-            <tbody>
-              {caseListings.map(({ slug, listing: { name, note, turnover, result, summary } }) => (
-                <tr key={slug}>
-                  <th scope="row">
-                    <Link href={"/cases/" + slug}>{name}</Link>
-                    {note ? <small>{note}</small> : null}
-                  </th>
-                  <td data-label={cases.columns.turnover} className={s.turnover}>{turnover}</td>
-                  <td data-label={cases.columns.result} className={s.result}>{result}</td>
-                  <td data-label={cases.columns.summary}>
-                    {summary}<Link className={s.caseLink} href={"/cases/" + slug}>{cases.readLink}</Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <ul className={s.caseCards} aria-labelledby="cases-heading">
-            {caseListings.map(({ slug, listing: { name, note, turnover, result, summary } }) => (
-              <li key={slug}>
-                <h3><Link href={"/cases/" + slug}>{name}</Link></h3>
-                {note ? <small>{note}</small> : null}
-                <dl>
-                  <div><dt>{cases.columns.turnover}</dt><dd>{turnover}</dd></div>
-                  <div><dt>{cases.columns.result}</dt><dd className={s.result}>{result}</dd></div>
-                </dl>
-                <p>{summary}</p>
-                <Link className={s.caseLink} href={"/cases/" + slug}>{cases.readLink}</Link>
-              </li>
-            ))}
-          </ul>
-          <p className={s.caseNote}>{cases.note}</p>
-        </section>
-        <section id="work" className={s.work} aria-labelledby="work-heading">
-          <div className={s.sectionHeading}>
-            <span className={s.eyebrow}>{work.eyebrow}</span>
-            <h2 id="work-heading">{work.heading}</h2>
-          </div>
-          <ol className={s.steps}>
-            {work.steps.map(({ duration, title, description }) => (
-              <li key={title}><span>{duration}</span><h3>{title}</h3><p>{description}</p></li>
-            ))}
-          </ol>
-          {work.pricing ? <p className={s.pricing}>{work.pricing}</p> : null}
-        </section>
-        <section id="system" className={s.dark} aria-labelledby="system-heading">
-          <div className={s.systemInner}>
-            <div className={s.systemCopy}>
-              <span className={s.eyebrow}>{system.eyebrow}</span>
-              <h2 id="system-heading">{system.heading}</h2>
-              <dl className={s.features}>
-                {system.features.map(({ title, description }) => <div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}
-              </dl>
-              <div className={s.systemOffer}>
-                <div><strong>{system.callTitle}</strong><p>{system.callNote}</p></div>
-                <a className={s.lightButton} href="#contact">{system.callLink}</a>
-              </div>
-            </div>
-            <AqliroDemo />
-          </div>
-        </section>
-        <section id="about" className={s.about} aria-labelledby="about-heading">
-          <span className={s.eyebrow}>{about.eyebrow}</span>
-          <div className={s.aboutCopy}>
-            <h2 id="about-heading">{about.heading}</h2>
+    <Page path="/">
+      <Introduction />
+      <Calculator copy={calculator} />
+      <CaseShelf />
+      <Accounting />
+      <Consult home call={{ title: system.callTitle, text: system.callNote, link: system.callLink }} />
+      <Formats />
+      <section id="about" className="plum space">
+        <div className="wrap intro">
+          <h2>{about.heading}</h2>
+          <div className="bio">
+            <figure>
+              <Image
+                loading="lazy"
+                src="/portfolio/andrey-suslenkov.jpg"
+                width={1000}
+                height={1000}
+                alt={site.name}
+              />
+              <figcaption>{site.name}</figcaption>
+            </figure>
             <p>{about.firstParagraph}</p>
-            <p>{about.secondParagraph}</p>
-          </div>
-        </section>
-        <section id="faq" className={s.faq}>
-          <div className={s.faqInner}>
-            <h2 className={s.eyebrow}>{faq.eyebrow}</h2>
-            <div className={s.questions}>
-              {faq.items.map(({ question, answer }) => (
-                <details key={question}>
-                  <summary>{question}<span className={s.faqMark} aria-hidden="true" /></summary>
-                  <p>{answer}</p>
-                </details>
-              ))}
+            <div>
+              <p>{about.secondParagraph}</p>
+              {showStore && <Go href="/cases/internet-shop">{about.link}</Go>}
             </div>
           </div>
-        </section>
-        <section id="contact" className={s.dark} aria-labelledby="contact-heading">
-          <div className={s.contactInner}>
-            <h2 id="contact-heading">{contact.heading}</h2>
-            <p>{contact.description}</p>
-            <div className={s.contactLinks}>
-              <a className={s.lightButton} href={telegram}>{contact.telegramLink}</a>
-              <a href={telegram}>@{contact.telegramUsername.replace(/^@/, "")}</a>
-              <a href={"mailto:" + contact.email}>{contact.email}</a>
-            </div>
-          </div>
-        </section>
-      </main>
-      <footer className={s.dark}>
-        <div className={s.footer}><span>{site.name}</span><span>{site.jobTitle}</span></div>
-      </footer>
-    </div>
+        </div>
+      </section>
+      <section id="materials" className="wrap space pair">
+        <h2>{materials.heading}</h2>
+        <div>
+          <p>{materials.description}</p>
+          <Go href="/materials">{materials.link}</Go>
+        </div>
+      </section>
+      <section id="faq" className="vanilla">
+        <div className="faq wrap space">
+          <Questions faq={faq} />
+        </div>
+      </section>
+      <section id="contacts" className="wrap space pair contacts">
+        <h2 id="contact">{contact.heading}</h2>
+        <div>
+          <p>{contact.description}</p>
+          <Hot>{contact.telegramLink}</Hot>
+          <a className="mail" href={"mailto:" + contact.email}>
+            {contact.email}
+          </a>
+        </div>
+      </section>
+    </Page>
   );
 }

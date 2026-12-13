@@ -1,52 +1,58 @@
-import type { Metadata } from "next";
-import { ContactCta, Footer, Header, PageHeader, PricingCard } from "../components";
-import { pricingPlans, projectPricing } from "../data";
+import { Page, Go, Hot, Consult, pageMetadata } from "../components";
+import copy from "../../content/pricing.json";
 
-export const metadata: Metadata = {
-  title: "Тарифы на финансовое сопровождение",
-  description: "Тарифы на регулярное финансовое сопровождение и проектную настройку управленческого учёта.",
-  alternates: { canonical: "/pricing" },
-  openGraph: {
-    title: "Тарифы на финансовое сопровождение",
-    description: "Стоимость сопровождения, состав тарифов и условия для проектной работы по управленческому учёту.",
-    url: "/pricing",
-  },
-};
-
-export default function PricingPage() {
+export const metadata = pageMetadata("/pricing", copy.seo);
+export default function Pricing() {
   return (
-    <main>
-      <Header />
-      <PageHeader
-        kicker="Тарифы / сопровождение и проекты"
-        title="Финансовое сопровождение для бизнеса с рабочими данными"
-        lead="Регулярное сопровождение подходит компании, где уже собираются финансовые данные. Если данных нет или отчёты не сходятся, сначала нужна проектная настройка учёта."
-      />
-
-      <section className="pricing-intro shell" aria-label="Как выбрать формат">
+    <Page path="/pricing">
+      <section className="wrap jacket">
+        <h1>{copy.title}</h1>
         <div>
-          <span>Первый шаг</span>
-          <p>На диагностике 20–30 минут смотрим текущую ситуацию, данные и задачу. После этого выбираем формат работы.</p>
-        </div>
-        <div>
-          <span>Важно</span>
-          <p>Тарифы ниже относятся к регулярному сопровождению. Проектная работа нужна, когда отчёты, регламенты и правила сбора данных ещё не готовы.</p>
+          <p>
+            <strong>{copy.startingAt}</strong> {copy.lead}
+          </p>
         </div>
       </section>
-
-      <section className="pricing-section shell" aria-label="Тарифы на сопровождение">
-        <div className="pricing-grid">
-          {pricingPlans.map((plan) => <PricingCard plan={plan} key={plan.title} />)}
+      <section className="vanilla space">
+        <div className="wrap plans">
+          <h2>{copy.heading}</h2>
+          {copy.plans.map((plan, index) => (
+            <details key={plan.title} open={index === 0}>
+              <summary>
+                <span>
+                  {plan.title}
+                  <small>{plan.benefit}</small>
+                </span>
+                <b>
+                  {plan.price} <small>{plan.period}</small>
+                </b>
+              </summary>
+              <div className="scope">
+                <ul>
+                  {plan.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <Hot>{plan.link}</Hot>
+              </div>
+            </details>
+          ))}
+          <p className="quiet">{copy.note}</p>
+          <Go href="/formats/regular-support">{copy.regular}</Go>
         </div>
-        <p className="pricing-note">Итоговая стоимость зависит от количества юридических лиц, направлений работы, источников данных и ритма встреч.</p>
       </section>
-
-      <section className="project-pricing-section shell" aria-label="Проектная работа">
-        <PricingCard plan={projectPricing} />
+      <section className="plum space">
+        <div className="wrap pair">
+          <h2>{copy.project.heading}</h2>
+          <div>
+            {copy.project.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <Go href="/formats/project-implementation">{copy.project.link}</Go>
+          </div>
+        </div>
       </section>
-
-      <ContactCta compact />
-      <Footer />
-    </main>
+      <Consult call={copy.cta} />
+    </Page>
   );
 }

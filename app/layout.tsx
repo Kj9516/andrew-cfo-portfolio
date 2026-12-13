@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
-import content from "../content/home.json";
+import { site } from "../content/home.json";
 import "./globals.css";
-import "./portfolio-fonts.css";
-
-const { site } = content;
+import "./mint/mint-page-motion.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://andrew-cfo.ru"),
   title: site.pageTitle,
   description: site.pageDescription,
   alternates: { canonical: "/" },
+  icons: { icon: { url: "/mint/ac.svg", type: "image/svg+xml" } },
   openGraph: {
     title: site.pageTitle,
     description: site.pageDescription,
@@ -18,11 +17,16 @@ export const metadata: Metadata = {
     locale: "ru_RU",
     type: "website",
   },
-  robots: process.env.VERCEL_ENV === "preview"
-    ? { index: false, follow: false }
-    : { index: true, follow: true },
+  robots:
+    process.env.VERCEL_ENV === "preview"
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ru"><body>{children}</body></html>;
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="ru">
+      <body>{children}</body>
+    </html>
+  );
 }

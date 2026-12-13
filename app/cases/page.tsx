@@ -1,50 +1,44 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { getCaseListings } from "./data";
-import ui from "../../content/case-ui.json";
-import { CaseFooter, CaseHeader } from "./chrome";
-import styles from "./cases.module.css";
+import { Page, Arrow, Consult, pageMetadata } from "../components";
+import { getCases } from "./data";
+import { catalog } from "../../content/case-ui.json";
 
-export const metadata: Metadata = {
-  title: "Кейсы — Андрей Сусленков",
-  description: "Примеры задач и решений в управленческом учёте и финансах.",
-  alternates: { canonical: "/cases" },
-};
+export const metadata = pageMetadata("/cases", catalog.seo);
 
-export default function CasesPage() {
-  const items = getCaseListings();
-
+export default function Cases() {
   return (
-    <main className={styles.page}>
-      <CaseHeader />
-      <section className={styles.catalog}>
-        <div className={styles.catalogHead}>
-          <span className={styles.eyebrow}>{ui.catalog.title}</span>
-          <h1>{ui.catalog.heading}</h1>
+    <Page path="/cases">
+      <section className="wrap jacket">
+        <h1>{catalog.heading}</h1>
+        <div>
+          <p>{catalog.description}</p>
         </div>
-        <div className={styles.tableWrap}>
-          <table className={styles.table}>
-            <thead>
-              <tr><th>{ui.catalog.columns.niche}</th><th>{ui.catalog.columns.turnover}</th><th>{ui.catalog.columns.result}</th><th>{ui.catalog.columns.summary}</th></tr>
-            </thead>
-            <tbody>
-              {items.map(({ slug, listing }) => (
-                <tr key={slug}>
-                  <th scope="row">
-                    <Link href={`/cases/${slug}`}>{listing.name}</Link>
-                    {listing.note ? <small>{listing.note}</small> : null}
-                  </th>
-                  <td className={styles.numeric}>{listing.turnover}</td>
-                  <td className={styles.result}>{listing.result}</td>
-                  <td><p>{listing.summary}</p><Link className={styles.rowLink} href={`/cases/${slug}`}>{ui.catalog.viewCase} <span aria-hidden="true">↗</span></Link></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className={styles.disclaimer}>{ui.catalog.disclaimer}</p>
       </section>
-      <CaseFooter />
-    </main>
+      <section className="vanilla space">
+        <div className="wrap">
+          <div className="portfolio">
+            {getCases().map(({ slug, listing }) => (
+              <Link key={slug} className="entry" href={"/cases/" + slug}>
+                <span className="company">
+                  {listing.name}
+                  <small>{listing.turnover}</small>
+                </span>
+                <span className="entry-story">
+                  <b>{listing.question}</b>
+                  <span>{listing.summary}</span>
+                </span>
+                <span className="count">
+                  {listing.result}
+                  <small>{listing.resultNote}</small>
+                </span>
+                <Arrow />
+              </Link>
+            ))}
+          </div>
+          <p className="quiet">{catalog.disclaimer}</p>
+        </div>
+      </section>
+      <Consult call={catalog.cta} />
+    </Page>
   );
 }
