@@ -1,0 +1,55 @@
+/* Обложка: обе текстовые колонки начинаются на одной линии. */
+.pitch .explanation {
+  min-width: 0;
+  line-height: 1.32;
+}
+.pitch .explanation > p {
+  margin: 0;
+  text-wrap: pretty;
+}
+.pitch .hero-benefits {
+  display: grid;
+  gap: .24em;
+  margin: .55em 0 0;
+  padding-inline-start: 1.05em;
+  list-style: disc outside;
+}
+.pitch .hero-benefits li {
+  padding-inline-start: .1em;
+}
+.pitch .hero-benefits li::marker {
+  font-size: .7em;
+}
+.pitch .explanation .byline {
+  margin-block-start: .85em;
+  line-height: 1.32;
+  text-underline-offset: .22em;
+}
+@media (min-width: 761px) {
+  .pitch {
+    --hero-copy-start: clamp(31px, 4.15 * var(--step, 1vw), 67px);
+  }
+  .pitch .reader,
+  .pitch .explanation {
+    margin-block-start: var(--hero-copy-start);
+  }
+  .pitch .reader {
+    max-inline-size: 13em;
+    justify-self: end;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+}
+@media (min-width: 991px) and (max-height: 74rem) and (min-aspect-ratio: 3/2) {
+  .pitch {
+    --hero-copy-start: clamp(31px, min(4.15 * var(--step, 1vw), 5.4 * var(--step-y, 1vh)), 67px);
+  }
+}
+@media (max-width: 760px) {
+  .pitch .explanation {
+    width: min(100%, 35ch);
+  }
+  .pitch .hero-benefits {
+    gap: .3em;
+  }
+}

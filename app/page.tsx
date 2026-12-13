@@ -20,6 +20,7 @@ import { Glint } from "./mint/Glint";
 import { Portrait } from "./mint/Portrait";
 import "./mint/issue.css";
 import "./mint/portrait.css";
+import "./mint/hero-copy.css";
 import "./mint/motion-components.css";
 import "./mint/mint-motion.css";
 import "./mint/aqliro-puzzle.css";
@@ -44,6 +45,9 @@ function Introduction() {
           <Portrait alt={hero.photoAlt} />
           <div className="explanation">
             <p>{hero.description}</p>
+            <ul className="hero-benefits">
+              {hero.benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}
+            </ul>
             <a className="byline" href="#aqliro">
               {hero.systemNote}
             </a>
