@@ -1,7 +1,7 @@
 :root {
   --ease: cubic-bezier(0.19, 0.82, 0.25, 1);
   --ruby: var(--violet);
-  --pad: max(4vw, (100vw - 1620px) / 2);
+  --pad: calc((100vw - var(--width)) / 2);
 }
 [hidden] {
   display: none !important;
@@ -54,7 +54,7 @@ button {
 .motion-chart {
   color: var(--aqua);
   margin: 16px 0 0;
-  height: clamp(48px, 7.6vw, 122px);
+  height: clamp(48px, 7.6 * var(--step), 122px);
   width: 100%;
 }
 .motion-chart svg {
@@ -84,7 +84,7 @@ button {
   overflow: clip;
 }
 .showroom {
-  margin: clamp(21px, 3vw, 48px) 0;
+  margin: clamp(21px, 3 * var(--step), 48px) 0;
 }
 .showroom .console,
 .showroom .carousel {
@@ -94,7 +94,7 @@ button {
   padding-inline: 14%;
 }
 .names {
-  gap: clamp(12px, 2vw, 30px);
+  gap: clamp(12px, 2 * var(--step), 30px);
   flex-wrap: wrap;
 }
 .names button {
@@ -186,10 +186,10 @@ button {
   font-size: clamp(15px, 1.8cqw, 23px);
 }
 .ready .story > a {
-  min-height: clamp(305px, 33vw, 500px);
+  min-height: clamp(305px, 33 * var(--step), 450px);
 }
 #aqliro .lab {
-  margin-top: 3.6vw;
+  margin-top: calc(3.6 * var(--step));
   border-color: #fff7;
 }
 #aqliro .choices button {
@@ -201,7 +201,7 @@ button {
 }
 .module-art {
   border-radius: 4px;
-  height: clamp(220px, 26vw, 480px);
+  height: clamp(220px, 26 * var(--step), 480px);
 }
 .module-art::after {
   display: none;
@@ -325,31 +325,31 @@ button {
 /* На широком ноутбуке при работе с ползунком видна и сумма под графиком. */
 @media (min-width: 991px) and (max-height: 74rem) and (min-aspect-ratio: 17/10) {
   .simulator {
-    padding-block: clamp(30px, 5svh, 65px);
-    font-size: clamp(17px, min(1.4vw, 2.8svh), 25px);
+    padding-block: clamp(30px, 5 * var(--step-y), 65px);
+    font-size: clamp(16px, min(1.4 * var(--step), 2.8 * var(--step-y)), 22.5px);
   }
   .simulator h2 {
-    font-size: clamp(60px, min(7.5vw, 11.5svh), 132px);
+    font-size: clamp(60px, min(7.5 * var(--step), 11.5 * var(--step-y)), 132px);
   }
   .measure {
-    margin-top: clamp(16px, 3svh, 36px);
+    margin-top: clamp(16px, 3 * var(--step-y), 36px);
   }
   .motion-chart {
-    margin-top: clamp(9px, 1.5svh, 16px);
-    height: clamp(44px, 8svh, 100px);
+    margin-top: clamp(9px, 1.5 * var(--step-y), 16px);
+    height: clamp(44px, 8 * var(--step-y), 100px);
   }
   .proof {
-    margin-top: clamp(22px, 3.6svh, 45px);
+    margin-top: clamp(22px, 3.6 * var(--step-y), 45px);
   }
   .proof dl,
   .bottom-line {
-    padding-block: clamp(16px, 3svh, 34px);
+    padding-block: clamp(16px, 3 * var(--step-y), 34px);
   }
   .proof dl div + div {
     margin-top: 0.7em;
     padding-top: 0.7em;
   }
   .bottom-line strong {
-    font-size: clamp(50px, min(6.3vw, 10.9svh), 110px);
+    font-size: clamp(50px, min(6.3 * var(--step), 10.9 * var(--step-y)), 110px);
   }
 }

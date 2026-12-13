@@ -19,9 +19,21 @@
   --sheet: #fff9e8;
   --rule: #462e5466;
   --red: #9c1234;
-  --width: min(92vw, 1620px);
-  --body: clamp(17px, 1.4vw, 25px);
-  --sig: clamp(14px, 1.12vw, 20px);
+  --step: 1vw;
+  --step-y: 1svh;
+  --width: calc(92 * var(--step));
+  --body: clamp(17px, 1.4 * var(--step), 25px);
+  --sig: clamp(14px, 1.12 * var(--step), 20px);
+}
+/* На десктопе одна сетка задаёт ширину полосы, кегли, отступы и изображения.
+   Нижняя граница сохраняет переход к планшету, верхняя — полосу до 1458 px.
+   Высота окна остаётся натуральной: второй шаг нужен только для тесных экранов. */
+@media (min-width: 991px) {
+  :root {
+    --step: clamp(9.91px, 0.9vw, 15.848px);
+    --step-y: 0.9svh;
+    --body: clamp(16px, 1.4 * var(--step), 22.5px);
+  }
 }
 * {
   box-sizing: border-box;
@@ -104,13 +116,13 @@ summary:focus-visible {
   position: relative;
   z-index: 5;
   justify-content: space-between;
-  padding-block: clamp(17px, 1.5vw, 29px);
+  padding-block: clamp(17px, 1.5 * var(--step), 29px);
   font-size: var(--sig);
   font-weight: 570;
   gap: 1em;
 }
 .top nav {
-  gap: min(2.35vw, 43px);
+  gap: min(2.35 * var(--step), 43px);
 }
 .top a,
 .brand,
@@ -121,7 +133,7 @@ summary:focus-visible {
   text-decoration: underline;
 }
 .brand {
-  font-size: clamp(20px, 1.74vw, 32px);
+  font-size: clamp(20px, 1.74 * var(--step), 32px);
   font-weight: 730;
   letter-spacing: -0.026em;
   line-height: 1.04;
@@ -164,7 +176,7 @@ summary:focus-visible {
 }
 @media (max-width: 1050px) {
   .top nav {
-    gap: 1.9vw;
+    gap: calc(1.9 * var(--step));
   }
   .top .hot {
     padding-inline: 0.9em;
@@ -236,7 +248,7 @@ summary:focus-visible {
 }
 /* Листы, набор, подписи */
 .space {
-  padding-block: clamp(58px, 7.6vw, 138px);
+  padding-block: clamp(58px, 7.6 * var(--step), 138px);
 }
 .plum {
   background: var(--night);
@@ -259,14 +271,14 @@ summary:focus-visible {
   outline-color: white;
 }
 h2 {
-  font-size: clamp(41px, 5.2vw, 92px);
+  font-size: clamp(41px, 5.2 * var(--step), 92px);
   font-weight: 745;
   line-height: 1;
   letter-spacing: -0.025em;
 }
 h3,
 .triptych h2 {
-  font-size: clamp(24px, 2.18vw, 40px);
+  font-size: clamp(24px, 2.18 * var(--step), 40px);
   font-weight: 655;
   line-height: 1.12;
   letter-spacing: -0.038em;
@@ -303,13 +315,13 @@ h3 + p {
   max-width: 32em;
 }
 .intro h2 {
-  font-size: min(6.9vw, 121px);
+  font-size: min(6.9 * var(--step), 121px);
 }
 .bio {
   display: grid;
   grid-template-columns: 24% 1fr 1fr;
   gap: 6%;
-  margin-top: min(5vw, 84px);
+  margin-top: min(5 * var(--step), 84px);
   align-items: start;
 }
 .bio figure {
@@ -359,7 +371,7 @@ h3 + p {
 }
 .pair + .portfolio,
 .pair + .run {
-  margin-top: min(5.5vw, 100px);
+  margin-top: min(5.5 * var(--step), 100px);
 }
 .portfolio + .quiet {
   margin-top: 1.2em;
@@ -370,7 +382,7 @@ h3 + p {
   align-items: baseline;
   gap: 3%;
   text-decoration: none;
-  padding-block: clamp(28px, 3.6vw, 65px);
+  padding-block: clamp(28px, 3.6 * var(--step), 65px);
 }
 .entry + .entry {
   border-top: 1px dashed var(--rule);
@@ -384,7 +396,7 @@ h3 + p {
   letter-spacing: -0.035em;
 }
 .entry small {
-  font-size: clamp(14px, 1.1vw, 20px);
+  font-size: clamp(14px, 1.1 * var(--step), 20px);
   margin-top: 0.45em;
   font-weight: 440;
   display: block;
@@ -392,7 +404,7 @@ h3 + p {
   letter-spacing: -0.02em;
 }
 .entry-story b {
-  font-size: clamp(21px, 2.12vw, 38px);
+  font-size: clamp(21px, 2.12 * var(--step), 38px);
   font-weight: 665;
   line-height: 1.11;
   letter-spacing: -0.025em;
@@ -408,7 +420,7 @@ h3 + p {
   font-weight: 705;
   line-height: 1.04;
   letter-spacing: -0.026em;
-  font-size: clamp(22px, 2.55vw, 46px);
+  font-size: clamp(22px, 2.55 * var(--step), 46px);
   color: var(--violet);
 }
 .entry .count small {
@@ -428,7 +440,7 @@ h3 + p {
   border-block: 2px solid;
 }
 .run article {
-  padding: clamp(26px, 3.4vw, 60px) min(2.7vw, 48px);
+  padding: clamp(26px, 3.4 * var(--step), 60px) min(2.7 * var(--step), 48px);
 }
 .run article + article {
   border-left: 2px dashed var(--rule);
@@ -450,14 +462,14 @@ h3 + p {
   font-size: 0.89em;
 }
 #aqliro h2 {
-  font-size: min(21vw, 370px);
+  font-size: min(21 * var(--step), 370px);
   margin: 0.025em 0 0.18em;
   letter-spacing: -0.061em;
   font-weight: 790;
   color: var(--aqua);
 }
 #aqliro h3 {
-  font-size: clamp(36px, 4.1vw, 73px);
+  font-size: clamp(36px, 4.1 * var(--step), 73px);
   line-height: 1;
 }
 #aqliro .hot {
@@ -488,7 +500,7 @@ h3 + p {
   font-weight: 580;
   letter-spacing: -0.032em;
   line-height: 1.22;
-  font-size: clamp(20px, 2.05vw, 36px);
+  font-size: clamp(20px, 2.05 * var(--step), 36px);
 }
 .faq summary::-webkit-details-marker {
   display: none;
@@ -516,7 +528,7 @@ h3 + p {
   text-align: center;
 }
 .consult h2 {
-  font-size: min(6.6vw, 114px);
+  font-size: min(6.6 * var(--step), 114px);
   max-width: 17em;
   letter-spacing: -0.025em;
 }
@@ -535,7 +547,7 @@ h3 + p {
 .end {
   background: var(--night);
   color: var(--sheet);
-  padding-block: clamp(38px, 5.7vw, 96px) clamp(28px, 2vw, 40px);
+  padding-block: clamp(38px, calc(5.7 * var(--step)), 96px) clamp(28px, calc(2 * var(--step)), 40px);
 }
 .endnav,
 .endnav nav,
@@ -560,7 +572,7 @@ h3 + p {
 .fine {
   border-top: 1px solid #fff9e864;
   color: #e6dcef;
-  font-size: clamp(13px, 1vw, 18px);
+  font-size: clamp(13px, var(--step), 18px);
   padding-top: 2em;
   margin-top: 4.5em;
 }
@@ -570,12 +582,12 @@ h3 + p {
 /* Внутренние страницы */
 .jacket,
 .caselead {
-  padding-block: clamp(42px, 5.5vw, 98px);
+  padding-block: clamp(42px, 5.5 * var(--step), 98px);
 }
 .jacket h1,
 .caselead h1,
 .apphead h1 {
-  font-size: min(8vw, 140px);
+  font-size: min(8 * var(--step), 140px);
   font-weight: 780;
   line-height: 0.98;
   max-width: 15em;
@@ -632,7 +644,7 @@ h3 + p {
   line-height: 1.46;
 }
 .ladder figcaption {
-  font-size: clamp(28px, 3.7vw, 68px);
+  font-size: clamp(28px, 3.7 * var(--step), 68px);
   font-weight: 690;
   line-height: 1.06;
   letter-spacing: -0.025em;
@@ -654,7 +666,7 @@ h3 + p {
   line-height: 1.22;
 }
 .comparison b {
-  font-size: clamp(28px, 4.6vw, 88px);
+  font-size: clamp(28px, 4.6 * var(--step), 88px);
   line-height: 1;
   letter-spacing: -0.022em;
   text-align: right;
@@ -662,7 +674,7 @@ h3 + p {
 .comparison .track {
   display: flex;
   align-items: center;
-  height: min(4.5vw, 82px);
+  height: min(4.5 * var(--step), 82px);
   background: #d6d1c9;
 }
 .comparison .track > div {
@@ -694,7 +706,7 @@ h3 + p {
   transform: rotate(-3deg);
 }
 blockquote {
-  font-size: clamp(38px, 5.8vw, 104px);
+  font-size: clamp(38px, 5.8 * var(--step), 104px);
   font-weight: 645;
   letter-spacing: -0.025em;
   line-height: 1.04;
@@ -939,7 +951,7 @@ h2 + p {
   grid-template-columns: 1fr auto 1em;
   align-items: start;
   gap: 5%;
-  font-size: clamp(27px, 3.08vw, 54px);
+  font-size: clamp(27px, 3.08 * var(--step), 54px);
   font-weight: 680;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -1004,17 +1016,17 @@ h2 + p {
   padding-top: 3em;
 }
 .resources article h2 {
-  font-size: min(4.65vw, 81px);
+  font-size: min(4.65 * var(--step), 81px);
 }
 .resources .hot {
   margin-top: 1.6em;
 }
 .apphead {
-  padding-block: clamp(44px, 6.4vw, 115px);
+  padding-block: clamp(44px, 6.4 * var(--step), 115px);
 }
 .apphead h1 {
   margin-block: 0.42em;
-  font-size: min(6.5vw, 113px);
+  font-size: min(6.5 * var(--step), 113px);
 }
 .apphead p {
   max-width: 39em;
@@ -1044,7 +1056,7 @@ h2 + p {
   border-top: 1px solid var(--rule);
 }
 .legal h2 {
-  font-size: clamp(27px, 3.3vw, 56px);
+  font-size: clamp(27px, 3.3 * var(--step), 56px);
   line-height: 1.06;
 }
 .legal p,
@@ -1137,7 +1149,7 @@ h2 + p {
   justify-content: space-between;
 }
 .caselead .spread h1 {
-  font-size: min(6.76vw, 119px);
+  font-size: min(6.76 * var(--step), 119px);
   letter-spacing: -0.026em;
   font-weight: 750;
   line-height: 1.01;
@@ -1155,7 +1167,7 @@ h2 + p {
   background: var(--sheet);
   width: 89%;
   transform: rotate(7deg);
-  padding: min(2.55vw, 45px) 0 min(1.7vw, 30px);
+  padding: min(2.55 * var(--step), 45px) 0 min(1.7 * var(--step), 30px);
   box-shadow: 0 10px 0 #26133319;
 }
 .stub::before,
@@ -1177,14 +1189,14 @@ h2 + p {
 }
 .stub span {
   display: block;
-  font-size: clamp(15px, 1.55vw, 26px);
+  font-size: clamp(15px, 1.55 * var(--step), 26px);
   font-weight: 600;
   margin-bottom: 0.6em;
 }
 .stub strong {
   display: block;
   white-space: nowrap;
-  font-size: min(4.1vw, 72px);
+  font-size: min(4.1 * var(--step), 72px);
   color: var(--violet);
   letter-spacing: -0.025em;
   font-weight: 745;
@@ -1194,18 +1206,18 @@ h2 + p {
   display: block;
   max-width: 14em;
   margin: 0.75em auto 1.4em;
-  font-size: clamp(14px, 1.25vw, 22px);
+  font-size: clamp(14px, 1.25 * var(--step), 22px);
   line-height: 1.25;
 }
 .stub i {
   display: block;
   border-top: 2px dashed var(--rule);
-  padding-top: min(1.5vw, 24px);
+  padding-top: min(1.5 * var(--step), 24px);
 }
 .stub i::after {
   content: "";
   width: 75%;
-  height: min(2vw, 35px);
+  height: min(2 * var(--step), 35px);
   display: block;
   margin: auto;
   background: repeating-linear-gradient(
