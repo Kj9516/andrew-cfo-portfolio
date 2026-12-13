@@ -354,3 +354,53 @@
     translate: 0 -23px;
   }
 }
+
+/* Широкий экран с невысоким окном: лист и портрет сохраняют общий масштаб,
+   а текст и кнопка остаются в потоке и могут расти при увеличении шрифта. */
+@media (min-width: 991px) and (max-height: 74rem) and (min-aspect-ratio: 3/2) {
+  .hero .top,
+  .hero .launch {
+    max-width: max(910px, 165.6svh);
+  }
+  .hero .top {
+    padding-block: clamp(10px, 1.65svh, 20px);
+  }
+  .hero .top .brand {
+    font-size: clamp(21px, min(2.32vw, 4svh), 40px);
+  }
+  .hero .top nav {
+    font-size: clamp(14px, min(1.22vw, 2.16svh), 21.8px);
+    gap: min(2.35vw, 4svh, 43px);
+  }
+  .launch {
+    --paper-gap: clamp(16px, 2.8svh, 32px);
+    gap: var(--paper-gap);
+    padding-block: clamp(13px, 2.4svh, 32px) clamp(18px, 3svh, 42px);
+  }
+  .banner h1 {
+    font-size: min(10.65vw, max(105px, 19.17svh), 187.5px);
+  }
+  .pitch {
+    min-height: auto;
+    row-gap: clamp(12px, 2.45svh, 22px);
+  }
+  .pitch .author {
+    width: min(68vw, max(673px, 122.4svh), 1120px);
+    top: calc(-1 * (min(16.45vw, max(163px, 29.61svh), 282px) + var(--paper-gap)));
+    translate: none;
+  }
+  .pitch .reader {
+    margin-top: min(6.9vw, 7.3svh, 88px);
+    font-size: clamp(29px, min(3.55vw, 5.55svh), 62px);
+  }
+  .pitch .explanation {
+    font-size: clamp(17px, min(1.75vw, 2.93svh), 32px);
+    margin-top: min(4.15vw, 5.4svh, 67px);
+  }
+  .byline {
+    margin-top: 0.82em;
+  }
+  .invitation .hot {
+    font-size: clamp(16px, min(1.44vw, 2.55svh), 27px);
+  }
+}
